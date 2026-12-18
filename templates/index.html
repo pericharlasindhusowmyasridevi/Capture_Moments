@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaptureMoments | Photography Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">CM</span><span>Capture<span class="brand-light">Moments</span><small>PHOTOGRAPHY, BEAUTIFULLY BOOKED</small></span></a>
+  <nav><a class="active" href="{{ url_for('index') }}">Home</a><a href="{{ url_for('photographers') }}">Photographers</a><a href="{{ url_for('booking') }}">Book a Session</a><a class="nav-admin" href="{{ url_for('admin') }}">Admin</a></nav>
+  <a class="button button-small" href="{{ url_for('booking') }}">Book now <span>↗</span></a>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> MAKE EVERY MOMENT COUNT</div>
+    <h1>Your story.<br><em>Beautifully</em> captured.</h1>
+    <p>Find your perfect photographer, explore their work, and reserve a session in just a few clicks. Your next unforgettable moment starts here.</p>
+    <div class="hero-actions"><a class="button" href="{{ url_for('photographers') }}">Explore photographers <span>↗</span></a><a class="text-link" href="{{ url_for('booking') }}">Book a session <b>→</b></a></div>
+    <div class="hero-proof"><div class="avatar-stack"><i>J</i><i>M</i><i>A</i><i>+</i></div><span><b>Moments worth keeping</b><small>Made easy with CaptureMoments</small></span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="photo-main"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1100&q=85" alt="Couple celebrating outdoors"></div>
+    <div class="photo-note"><span class="note-icon">✦</span><span><b>Find your photographer</b><small>One perfect frame at a time</small></span></div>
+    <div class="floating-tag">✧ &nbsp; YOUR MOMENT, YOUR WAY</div>
+  </div>
+</section>
+<section class="stats"><div><b>01</b><span>Browse talented photographers</span></div><div><b>02</b><span>Check available time slots</span></div><div><b>03</b><span>Book with confidence</span></div></section>
+<section class="section featured">
+  <div class="section-heading"><div><div class="eyebrow">CURATED FOR YOUR STORY</div><h2>Meet the <em>creatives</em></h2></div><a class="text-link" href="{{ url_for('photographers') }}">View all photographers →</a></div>
+  <div class="card-grid">
+    <article class="photographer-card"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" alt="Portrait photographer"><div class="card-info"><div><h3>Portrait & Lifestyle</h3><p>Personal stories, naturally told</p></div><span class="round-arrow">↗</span></div></article>
+    <article class="photographer-card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Wedding photography"><div class="card-info"><div><h3>Wedding Stories</h3><p>For the moments that matter</p></div><span class="round-arrow">↗</span></div></article>
+    <article class="photographer-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Travel landscape"><div class="card-info"><div><h3>Travel & Adventure</h3><p>Big views, lasting memories</p></div><span class="round-arrow">↗</span></div></article>
+  </div>
+</section>
+<section class="cta"><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Let's make something<br><em>memorable.</em></h2></div><a class="button button-light" href="{{ url_for('booking') }}">Start your booking <span>↗</span></a></section>
+</main>
+<footer><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">CM</span><span>Capture<span class="brand-light">Moments</span><small>PHOTOGRAPHY, BEAUTIFULLY BOOKED</small></span></a><p>© 2026 CaptureMoments. Every frame tells a story.</p><span>Made for your moments ✦</span></footer>
+</body></html>

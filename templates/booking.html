@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Session | CaptureMoments</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">CM</span>
+        <span>
+            Capture<span class="brand-light">Moments</span>
+            <small>PHOTOGRAPHY, BEAUTIFULLY BOOKED</small>
+        </span>
+    </a>
+
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('photographers') }}">Photographers</a>
+        <a class="active" href="{{ url_for('booking') }}">Book a Session</a>
+        <a class="nav-admin" href="{{ url_for('admin') }}">Admin</a>
+    </nav>
+
+    <a class="button button-small" href="{{ url_for('booking') }}">
+        Book now <span>↗</span>
+    </a>
+
+</header>
+
+<main class="inner-page booking-page">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-list">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+
+    <h1>Reserve your <em>moment.</em></h1>
+
+    <p class="page-intro">
+        Tell us a little about your session.
+        We'll take care of the details.
+    </p>
+
+    {% if booking_submitted %}
+    <div class="booking-success-container">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <div class="success-label">
+        BOOKING REQUEST RECEIVED
+    </div>
+
+    <h1>Your moment is<br><em>one step closer.</em></h1>
+
+    <p class="success-description">
+        Thank you for choosing CaptureMoments.
+        Your photography booking request has been
+        successfully submitted.
+    </p>
+
+    <div class="success-card">
+
+        <div class="success-card-heading">
+            <span>✦</span>
+            Booking Summary
+        </div>
+
+        <div class="success-row">
+            <span>Reference ID</span>
+            <strong>{{ booking.get('booking_id', 'Pending') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Customer Name</span>
+            <strong>{{ booking.get('customer_name', '') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Email Address</span>
+            <strong>{{ booking.get('email', '') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Photography Style</span>
+            <strong>{{ booking.get('category', '') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Photographer</span>
+            <strong>{{ booking.get('photographer', '') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Session Date</span>
+            <strong>{{ booking.get('session_date', '') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Preferred Time</span>
+            <strong>{{ booking.get('session_time', '') }}</strong>
+        </div>
+
+        <div class="success-row">
+            <span>Location</span>
+            <strong>{{ booking.get('location', 'Not specified') }}</strong>
+        </div>
+
+        <div class="booking-status">
+            <span class="status-dot"></span>
+            Booking Status: Pending Review
+        </div>
+
+    </div>
+
+    <p class="success-note">
+        Our team will review your request and contact
+        you through your registered email address.
+    </p>
+
+    <div class="success-actions">
+        <a href="{{ url_for('index') }}" class="button">
+            Back to Home ↗
+        </a>
+
+        <a href="{{ url_for('photographers') }}"
+           class="secondary-button">
+            Explore Photographers
+        </a>
+    </div>
+
+</div>
+{% else %}
+    <div class="booking-layout">
+
+        <form class="booking-form"
+              id="bookingForm"
+              action="/book"
+              method="POST">
+
+            <div class="form-heading">
+                <span class="step-number">01</span>
+
+                <div>
+                    <h2>Session details</h2>
+                    <p>Choose the photography experience you want.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <label>
+                    Full name
+                    <input
+                        type="text"
+                        name="customer_name"
+                        placeholder="Your full name"
+                        required>
+                </label>
+
+                <label>
+                    Email address
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        required>
+                </label>
+
+                <label>
+                    Photography style
+                    <select name="category" required>
+                        <option value="">Select a style</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Portrait">Portrait</option>
+                        <option value="Events">Events</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Family">Family</option>
+                    </select>
+                </label>
+
+                <label>
+                    Preferred photographer
+                    <select name="photographer" required>
+                        <option value="">Choose photographer</option>
+                        <option value="Arjun Mehta">Arjun Mehta</option>
+                        <option value="Priya Nair">Priya Nair</option>
+                        <option value="Rahul Verma">Rahul Verma</option>
+                        <option value="Neha Kapoor">Neha Kapoor</option>
+                        <option value="Kiran Das">Kiran Das</option>
+                        <option value="Sana Thomas">Sana Thomas</option>
+                    </select>
+                </label>
+
+                <label>
+                    Session date
+                    <input
+                        type="date"
+                        name="date"
+                        required>
+                </label>
+
+                <label>
+                    Preferred time
+                    <select name="time" required>
+                        <option value="">Select a time</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </label>
+
+                <label class="full">
+                    Location
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Where would you like your session?">
+                </label>
+
+                <label class="full">
+                    Additional information
+
+                    <textarea
+                        name="notes"
+                        rows="4"
+                        placeholder="Share your ideas, occasion or special requests..."></textarea>
+                </label>
+
+            </div>
+
+            <button class="button submit-button" type="submit">
+                Request booking <span>↗</span>
+            </button>
+
+            <p class="form-note">
+                Your booking request will be reviewed by our team.
+                You will receive an update after submission.
+            </p>
+
+        </form>
+
+        <aside class="booking-aside">
+
+            <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85"
+                alt="Wedding photography">
+
+            <div class="aside-content">
+
+                <span class="pill pill-light">
+                    THE CAPTUREMOMENTS PROMISE
+                </span>
+
+                <h3>
+                    Every detail.<br>
+                    <em>Handled with care.</em>
+                </h3>
+
+                <p>
+                    Our team helps match your date, style and
+                    photographer so you can focus on enjoying
+                    the moment.
+                </p>
+
+                <div class="aside-line">
+                    ✦ Personalised photography experience
+                </div>
+
+                <div class="aside-line">
+                    ✦ Simple, clear booking process
+                </div>
+
+                <div class="aside-line">
+                    ✦ Email updates on your request
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+    {% endif %}
+
+</main>
+
+<footer>
+
+    <a class="brand footer-brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">CM</span>
+        <span>
+            Capture<span class="brand-light">Moments</span>
+            <small>PHOTOGRAPHY, BEAUTIFULLY BOOKED</small>
+        </span>
+    </a>
+
+    <p>© 2026 CaptureMoments. Every frame tells a story.</p>
+
+    <span>Made for your moments ✦</span>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
