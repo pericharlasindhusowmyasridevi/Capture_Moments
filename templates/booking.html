@@ -27,7 +27,7 @@
         <a href="{{ url_for('index') }}">Home</a>
         <a href="{{ url_for('photographers') }}">Photographers</a>
         <a class="active" href="{{ url_for('booking') }}">Book a Session</a>
-        <a class="nav-admin" href="{{ url_for('admin') }}">Admin</a>
+        {% if session.get("customer_email") %}<a href="{{ url_for("my_bookings") }}">My bookings</a><a href="{{ url_for("customer_logout") }}">Log out</a>{% else %}<a href="{{ url_for("customer_login") }}">Log in</a><a href="{{ url_for("customer_register") }}">Sign up</a>{% endif %}<a class="nav-admin" href="{{ url_for('admin') }}">Admin</a>
     </nav>
 
     <a class="button button-small" href="{{ url_for('booking') }}">

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My bookings | CaptureMoments</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">CM</span><span>Capture<span class="brand-light">Moments</span><small>PHOTOGRAPHY, BEAUTIFULLY BOOKED</small></span></a>
+  <nav><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('photographers') }}">Photographers</a><a href="{{ url_for('booking') }}">Book a Session</a></nav>
+  <a class="button button-small" href="{{ url_for('customer_logout') }}">Log out <span>↗</span></a>
+</header>
+<main style="max-width:900px;margin:60px auto;padding:0 20px;">
+  <div class="eyebrow"><span></span> YOUR SESSIONS</div>
+  <h1>Hi {{ session.get('customer_name') }}, <em>your bookings</em></h1>
+  {% if bookings %}
+  <table style="width:100%;margin-top:24px;border-collapse:collapse;text-align:left;">
+    <tr><th>Date</th><th>Time</th><th>Photographer</th><th>Style</th><th>Status</th></tr>
+    {% for b in bookings %}
+    <tr style="border-top:1px solid #ddd;"><td style="padding:12px 0;">{{ b.session_date }}</td><td>{{ b.session_time }}</td><td>{{ b.photographer }}</td><td>{{ b.category }}</td><td>{{ b.status }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p style="margin-top:20px;">No bookings yet. <a class="text-link" href="{{ url_for('booking') }}">Book a session <b>→</b></a></p>
+  {% endif %}
+</main>
+</body></html>

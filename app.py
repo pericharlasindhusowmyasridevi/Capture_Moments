@@ -27,7 +27,8 @@ PHOTOGRAPHERS = [
 STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "sqlite").lower()
 SQLITE_PATH = os.getenv("SQLITE_PATH", "capturemoments.db")
 AWS_REGION = os.getenv("AWS_REGION", "ap-south-1")
-DYNAMODB_TABLE = os.getenv("DYNAMODB_TABLE", "CaptureMomentsBookings")
+DYNAMODB_TABLE = os.getenv("DYNAMODB_TABLE", "capturemomentsBookings")
+DYNAMODB_REGION = os.getenv("DYNAMODB_REGION", "ap-southeast-2")
 SNS_TOPIC_ARN = os.getenv("SNS_TOPIC_ARN", "")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "change-me-now")
 
@@ -38,7 +39,7 @@ _sns = None
 def get_dynamodb_table():
     global _dynamodb_table
     if _dynamodb_table is None:
-        dynamodb = boto3.resource("dynamodb", region_name=AWS_REGION)
+        dynamodb = boto3.resource("dynamodb", region_name=DYNAMODB_REGION)
         _dynamodb_table = dynamodb.Table(DYNAMODB_TABLE)
     return _dynamodb_table
 
@@ -72,7 +73,7 @@ def init_sqlite():
 
 def save_booking(booking):
     if STORAGE_BACKEND == "dynamodb":
-        get_dynamodb_table().put_item(Item=booking)
+        get_dynamodb_table().put_item(Item={**booking, "bookings_id": booking["booking_id"]})
     else:
         with sqlite3.connect(SQLITE_PATH) as conn:
             conn.execute("""
@@ -129,7 +130,7 @@ def get_bookings():
 def update_booking_status(booking_id, status):
     if STORAGE_BACKEND == "dynamodb":
         get_dynamodb_table().update_item(
-            Key={"booking_id": booking_id},
+            Key={"bookings_id": booking_id},
             UpdateExpression="SET #s = :status",
             ExpressionAttributeNames={"#s": "status"},
             ExpressionAttributeValues={":status": status}
@@ -170,6 +171,9 @@ def admin_required(view):
         return view(*args, **kwargs)
     return wrapped
 
+
+from customer_routes import register_customer_routes
+register_customer_routes(app, get_bookings)
 
 @app.route("/")
 def index():
@@ -234,6 +238,8 @@ def create_booking():
             "status": "Pending",
             "created_at": datetime.utcnow().isoformat(timespec="seconds") + "Z"
         }
+        if session.get("customer_email"):
+            booking_record["customer_email"] = session["customer_email"]
         save_booking(booking_record)
 
         try:
